@@ -1,0 +1,311 @@
+/* Variables CSS : toutes les couleurs de la page */
+:root {
+  --fond: #f4f6f8;
+  --surface: #ffffff;
+  --texte: #1f2937;
+  --texte-clair: #6b7280;
+  --bordure: #e5e7eb;
+  --bleu: #3b82f6;
+  --vert: #16a34a;
+  --orange: #f59e0b;
+  --rouge: #dc2626;
+  --rayon: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  color: var(--texte);
+  background: var(--fond);
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.entete {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.entete h1 {
+  font-size: clamp(1.5rem, 5vw, 2rem);
+}
+
+.sous-titre {
+  color: var(--texte-clair);
+  font-size: 0.95rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* --- Formulaire d'ajout --- */
+.formulaire {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  background: var(--surface);
+  border-radius: var(--rayon);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+}
+
+.champ {
+  flex: 1 1 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.champ label {
+  font-size: 0.8rem;
+  color: var(--texte-clair);
+}
+
+.champ input,
+.champ select {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.champ input:focus,
+.champ select:focus {
+  outline: 2px solid var(--bleu);
+  outline-offset: 1px;
+}
+
+.bouton-ajouter {
+  padding: 0.55rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--bleu);
+  color: white;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.bouton-ajouter:hover {
+  filter: brightness(1.08);
+}
+
+/* --- Rangée des KPI : 3 colonnes en desktop, 1 en mobile --- */
+.statistiques {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.carte-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  background: var(--surface);
+  border-radius: var(--rayon);
+  padding: 1.2rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+}
+
+.kpi-valeur {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--bleu);
+}
+
+.kpi-libelle {
+  color: var(--texte-clair);
+  font-size: 0.85rem;
+}
+
+/* Barre de progression en CSS pur : la largeur est pilotée par le JS */
+.barre-progression {
+  height: 10px;
+  background: var(--bordure);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.barre-remplissage {
+  height: 100%;
+  width: 0%;
+  background: var(--vert);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* --- Barre de filtres --- */
+.barre-filtres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--surface);
+  border-radius: var(--rayon);
+  padding: 0.8rem 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+}
+
+.barre-filtres button {
+  min-height: 40px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--bordure);
+  background: var(--surface);
+  border-radius: 999px;
+  color: var(--texte);
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.barre-filtres button:hover {
+  border-color: var(--bleu);
+}
+
+.barre-filtres button.actif {
+  background: var(--bleu);
+  border-color: var(--bleu);
+  color: white;
+}
+
+.compteur-liste {
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--texte-clair);
+}
+
+/* --- Liste des tâches --- */
+.liste-taches {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Une ligne de tâche : titre à gauche, priorité et actions à droite */
+.tache {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--surface);
+  border-radius: var(--rayon);
+  padding: 0.9rem 1.1rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+}
+
+.titre-tache {
+  font-weight: 600;
+  flex: 1 1 180px;
+  word-break: break-word;
+}
+
+/* État terminé : barré + opacité réduite */
+.tache.terminee {
+  opacity: 0.55;
+}
+
+.tache.terminee .titre-tache {
+  text-decoration: line-through;
+}
+
+.actions-tache {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* Code couleur des priorités */
+.priorite {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.priorite-haute {
+  background: #fee2e2;
+  color: var(--rouge);
+}
+
+.priorite-moyenne {
+  background: #fef3c7;
+  color: var(--orange);
+}
+
+.priorite-basse {
+  background: #dcfce7;
+  color: var(--vert);
+}
+
+.actions-tache button {
+  min-width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--bordure);
+  background: var(--surface);
+  border-radius: 8px;
+  font-size: 1rem;
+  color: var(--texte);
+  cursor: pointer;
+}
+
+.bouton-ok:hover {
+  border-color: var(--vert);
+  color: var(--vert);
+}
+
+.bouton-supprimer:hover {
+  border-color: var(--rouge);
+  color: var(--rouge);
+}
+
+.aucune-tache {
+  text-align: center;
+  color: var(--texte-clair);
+  padding: 2rem;
+  background: var(--surface);
+  border-radius: var(--rayon);
+}
+
+.pied {
+  text-align: center;
+  color: var(--texte-clair);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+/* --- Responsive : 3 colonnes de KPI en desktop --- */
+@media (min-width: 640px) {
+  .statistiques {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
